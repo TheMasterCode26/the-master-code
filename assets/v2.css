@@ -485,3 +485,4 @@ html{scroll-padding-top:170px}
   .hero:not(.static) .slide:has(.ro-scene) .art.cutout{margin-top:0}
   .hero:not(.static) .slide:has(.ro-scene) .tag{margin-bottom:18px}
 }
+@media(max-width:700px){.v2 .evmas{margin:4px 0 30px}}
