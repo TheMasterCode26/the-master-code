@@ -406,7 +406,6 @@ html{scroll-padding-top:170px}
 .ro-kairon{height:min(78%,560px);width:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55));animation:float 7s ease-in-out infinite}
 .hero.static.tall .art.cutout{height:min(70svh,640px)}
 .worlds img{height:auto;width:min(620px,84vw);aspect-ratio:16/9;object-fit:cover;border-radius:26px;flex:none}
-@media(max-width:900px){.ro-kairon{height:340px}.art.cutout{height:360px}.rusty-logo{width:min(420px,90%)}}
 
 /* ===== apps del Lab: Bamboo QR, Ticket Vault y Lana Clara ===== */
 /* proporción de pantalla propia de cada app */
@@ -456,34 +455,41 @@ html{scroll-padding-top:170px}
 .shots.v2shots.worlds img{aspect-ratio:16/9;width:min(620px,84vw);height:auto;object-fit:cover}
 
 /* ===== Rusty Orbit: portada tipo póster (nada se recorta en ninguna pantalla) ===== */
-.slide:has(.ro-scene){background:
-  radial-gradient(1.5px 1.5px at 20% 30%,rgba(255,255,255,.7),transparent 60%) 0 0/190px 210px,
-  radial-gradient(1px 1px at 70% 65%,rgba(255,255,255,.55),transparent 60%) 0 0/130px 150px,
-  radial-gradient(760px 520px at 82% 42%,rgba(249,115,22,.22),transparent 65%),
-  radial-gradient(900px 640px at 8% 12%,rgba(99,102,241,.2),transparent 65%),
-  linear-gradient(160deg,#0b1428 0%,#140f2e 55%,#1d1338 100%)!important}
-.slide:has(.ro-scene) .appicon{display:none}
+.slide:has(.art.lands){background:radial-gradient(circle at 50% 42%,#14213a 0%,#070d18 62%,#02040a 100%)!important}
+.ro-cielo{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse 55% 60% at 25% 65%,rgba(192,132,252,.16),transparent 70%),radial-gradient(ellipse 50% 55% at 78% 30%,rgba(56,189,248,.14),transparent 70%),radial-gradient(ellipse 40% 45% at 60% 80%,rgba(249,115,22,.1),transparent 70%)}
+.ro-cielo-c{position:absolute;top:0;left:0;width:200%;max-width:none;height:100%;will-change:transform;animation:ro-cielo-mov linear infinite}
+.ro-cielo-c.lejos{animation-duration:240s}.ro-cielo-c.medio{animation-duration:130s}
+.ro-cielo-c.cerca{animation:ro-cielo-mov 70s linear infinite,ro-cielo-brilla 3.4s ease-in-out infinite alternate}
+@keyframes ro-cielo-mov{to{transform:translate3d(-50%,0,0)}}
+@keyframes ro-cielo-brilla{from{opacity:.55}to{opacity:1}}
+.ro-cielo .fugaz{position:absolute;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));transform:rotate(-24deg);opacity:0;animation:ro-fugaz-web 1.3s ease-out forwards}
+@keyframes ro-fugaz-web{0%{opacity:0;translate:0 0}12%{opacity:1}100%{opacity:0;translate:-260px 115px}}
+@media(prefers-reduced-motion:reduce){.ro-cielo-c{animation:none!important}}
 .rusty-logo{width:min(460px,88%)}
-.hero .art.cutout,.hero.static.tall .art.cutout{height:auto;align-items:center;justify-content:center}
-.ro-scene{position:relative;width:100%;max-width:640px;aspect-ratio:16/11;border-radius:32px;overflow:hidden;
-  border:1px solid rgba(255,255,255,.2);box-shadow:0 34px 80px rgba(0,0,0,.55),0 0 0 7px rgba(249,115,22,.14)}
-.ro-scene .ro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%}
-.ro-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(6,10,22,.45))}
-.ro-scene .ro-kairon{position:absolute;z-index:1;left:3%;bottom:5%;width:94%;height:auto;max-height:88%;object-fit:contain;
-  filter:drop-shadow(0 18px 24px rgba(0,0,0,.5));animation:ro-float 6s ease-in-out infinite}
-@keyframes ro-float{50%{translate:0 -8px}}
-@media(max-width:900px){.rusty-logo{width:min(340px,86%)}.ro-scene{max-width:560px;aspect-ratio:4/3;border-radius:24px;margin:0 auto}}
+/* tres pantallas horizontales en abanico (mismo gesto que los teléfonos verticales) */
+.art.lands{flex-direction:column;justify-content:center}
+.lphone{width:min(500px,80%);aspect-ratio:1146/645;border-radius:22px;padding:6px;background:#05090f;border:1px solid rgba(255,255,255,.26);box-shadow:0 28px 60px rgba(0,0,0,.6);position:relative}
+.lphone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:15px}
+.lphone.l0{transform:translateX(-11%) rotate(-7deg);z-index:1;margin-bottom:-17%}
+.lphone.l1{width:min(580px,94%);z-index:3}
+.lphone.l2{transform:translateX(11%) rotate(6deg);z-index:2;margin-top:-17%}
+.rusty-logo{width:min(460px,88%)}
+.bland{align-self:stretch;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.bland img{width:80%;height:auto;border-radius:14px;border:4px solid #05090f;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .4s}
+.bland img:first-child{transform:translateX(-7%) rotate(-6deg);margin-bottom:-5%}
+.bland img:last-child{transform:translateX(6%) rotate(3deg);position:relative}
+.bigcard:hover .bland img{transform:none}
+@media(max-width:900px){.rusty-logo{width:min(340px,86%)}
+  .art.lands{height:auto;min-height:0}.lphone{width:72%;max-width:440px;border-radius:16px;padding:4px}.lphone img{border-radius:12px}.lphone.l1{width:86%;max-width:520px}}
 /* pie: segundo botón de juego (Jumpin' Lumy) */
 .pl.play + .pl.play{margin-top:14px}
 .pl.lumyplay{background:linear-gradient(120deg,#5cc8ff,#3b82f6);color:#07162e}
 .pl.lumyplay .pl-go{color:#8fe0ff}
-@media(prefers-reduced-motion:reduce){.ro-scene .ro-kairon{animation:none}}
-/* en el carrusel de la home la escena es más baja para no chocar con los puntos ni el banner */
+/* en el carrusel de la home las pantallas son más chicas para no chocar con los puntos ni el banner */
 @media(max-width:900px){
-  .hero:not(.static) .ro-scene{aspect-ratio:16/10;max-width:430px}
-  .hero:not(.static) .slide:has(.ro-scene) .rusty-logo{width:min(300px,80%)}
-  .hero:not(.static) .slide:has(.ro-scene) .art.cutout{margin-top:0}
-  .hero:not(.static) .slide:has(.ro-scene) .tag{margin-bottom:18px}
+  .hero:not(.static) .lphone{width:60%;max-width:320px}.hero:not(.static) .lphone.l1{width:72%;max-width:390px}
+  .hero:not(.static) .slide:has(.art.lands) .rusty-logo{width:min(300px,80%)}
+  .hero:not(.static) .slide:has(.art.lands) .tag{margin-bottom:18px}
 }
 @media(max-width:700px){.v2 .evmas{margin:4px 0 30px}}
 
@@ -524,3 +530,4 @@ html{scroll-padding-top:170px}
   .crewcard small{align-self:end}.crewcard h3{font-size:1.8rem}.crewcard p{font-size:.9rem}}
 .cs .stage img.char-img{width:auto;height:auto;max-width:100%;max-height:360px;margin:0 auto;object-fit:contain}
 @media(max-width:900px){.crewcard{grid-template-rows:1fr auto auto auto 1fr}.crewart{grid-row:1/-1;grid-column:1}.crewcard small{grid-area:2/2}.crewcard h3{grid-area:3/2}.crewcard p{grid-area:4/2}}
+.slide:has(.art.lands) .appicon{display:none}
