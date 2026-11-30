@@ -1,10 +1,10 @@
 (function(){
   var hd=document.querySelector('header.site');
-  function onScroll(){hd.classList.toggle('solid',window.scrollY>40)}
+  function onScroll(){if(hd)hd.classList.toggle('solid',window.scrollY>40)}
   onScroll();addEventListener('scroll',onScroll,{passive:true});
 
   var burger=document.querySelector('.burger'),nav=document.getElementById('nav');
-  burger.addEventListener('click',function(){
+  if(burger)burger.addEventListener('click',function(){
     var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
 
   var hero=document.querySelector('.hero:not(.static)');
