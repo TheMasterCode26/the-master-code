@@ -553,4 +553,4 @@ html{scroll-padding-top:170px}
 .pl.play.soon{background:linear-gradient(135deg,var(--bg1),var(--bg2));color:#fff;border:1px solid rgba(255,255,255,.14)}
 .pl.play.soon .pl-t small{color:var(--acc)}
 .pl.play.soon .pl-go{background:var(--acc);color:var(--ink)}
-@media(max-width:520px){.lkp .pl.play.soon .pl-go{font-size:1.3rem;font-weight:900}.lkp .pl.play.soon .go-t{display:none}}
+@media(max-width:520px){.lkp .pl.play.soon .pl-go:has(.go-t){font-size:1.3rem;font-weight:900}.lkp .pl.play.soon .go-t{display:none}}
