@@ -37,6 +37,20 @@
   [].forEach.call(document.querySelectorAll('.evt'),function(el){
     var s=el.dataset.start,e=el.dataset.end,st=today<s?'next':(today>e?'past':'live');
     el.dataset.status=st;el.querySelector('.evb').textContent={live:'En curso',next:'Próximamente',past:'Terminado'}[st]});
+  /* mes con mes: por cada juego se ve el evento en curso; si no hay, solo el que sigue. Los que ya pasaron y los de meses después se ocultan. */
+  [].forEach.call(document.querySelectorAll('.evgrid'),function(g){
+    var cards=[].slice.call(g.querySelectorAll('.evt')),by={},vis=[];
+    cards.forEach(function(c){var a=c.dataset.app||'x';(by[a]=by[a]||[]).push(c)});
+    Object.keys(by).forEach(function(a){
+      var live=by[a].filter(function(c){return c.dataset.status==='live'});
+      var next=by[a].filter(function(c){return c.dataset.status==='next'}).sort(function(x,y){return x.dataset.start<y.dataset.start?-1:1}).slice(0,1);
+      var show=live.length?live:next;
+      by[a].forEach(function(c){c.hidden=show.indexOf(c)<0;if(!c.hidden)vis.push(c)});
+    });
+    if(vis.length===1)vis[0].classList.add('wide');
+    var sec=g.closest('section');if(sec&&!vis.length)sec.hidden=true;
+  });
+  [].forEach.call(document.querySelectorAll('.hatcard[data-from]'),function(h){h.hidden=today<h.dataset.from});
   var list=window.TMC_EVENTS,bn=document.getElementById('evbanner');
   if(!list||!bn)return;
   var live=list.filter(function(x){return today>=x.start&&today<=x.end})[0];

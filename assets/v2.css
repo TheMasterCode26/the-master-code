@@ -554,3 +554,54 @@ html{scroll-padding-top:170px}
 .pl.play.soon .pl-t small{color:var(--acc)}
 .pl.play.soon .pl-go{background:var(--acc);color:var(--ink)}
 @media(max-width:520px){.lkp .pl.play.soon .pl-go:has(.go-t){font-size:1.3rem;font-weight:900}.lkp .pl.play.soon .go-t{display:none}}
+
+/* eventos y gorritos que aparecen mes con mes (site.js) */
+.v2 .evt[hidden],.hatcard[hidden]{display:none!important}
+.hats{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+@media(max-width:520px){.hats{grid-template-columns:1fr 1fr;gap:12px}.hatcard{padding:44px 8px 16px}.hatcard .hat{transform:scale(.8);transform-origin:50% 60%}.hatcard h4{font-size:.9rem}.hatcard small{font-size:.62rem}}
+@media(max-width:700px){.v2 .evmas{padding-top:26px}}
+/* eventos: el nombre del juego con su letra oficial */
+.v2 .evt .evapp{display:inline-block;line-height:1;white-space:nowrap}
+.v2 .evt .evapp.t-pgh{font:800 1.15rem/1 Sora,sans-serif;letter-spacing:-.035em;color:#fff}
+.v2 .evt .evapp.t-pgh .pt{color:#3EF0B5}
+.v2 .evt .evapp.t-lumy{font:400 1.2rem/1 'Luckiest Guy',Sora,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff;
+  -webkit-text-stroke:.1em #12308a;paint-order:stroke fill;text-shadow:0 .07em 0 #12308a}
+.v2 .evt .evapp.t-lumy .m{color:#3EF0B5}
+/* nunca barras de scroll a la vista: los personajes se acomodan en filas y los carruseles se deslizan sin barra */
+.heroes{overflow:visible}.heroes img{display:block;min-width:0;width:100%;max-width:940px;height:auto;margin:0 auto}
+@media(max-width:1080px){
+  .ctiles:not(.two){display:flex;flex-wrap:wrap;justify-content:center;overflow:visible;padding-bottom:0;gap:14px}
+  .ctiles:not(.two) .ctile{flex:0 1 calc((100% - 28px)/3);min-width:0}
+}
+@media(max-width:700px){
+  .ctiles:not(.two) .ctile{flex-basis:calc((100% - 14px)/2);min-height:300px;padding:16px}
+  .ctiles:not(.two) .cbig{height:58%}
+  .ctiles:not(.two) .cbig>*{transform:scale(.78)}
+  .ctiles:not(.two) .cmeta h3{font-size:1.45rem}.ctiles:not(.two) .cmeta p{font-size:.78rem}
+}
+.rail,.shots,.ctiles{scrollbar-width:none;-ms-overflow-style:none}
+.rail::-webkit-scrollbar,.shots::-webkit-scrollbar,.ctiles::-webkit-scrollbar{display:none}
+/* eventos: ícono del juego junto a su nombre */
+.v2 .evt .evgame{display:inline-flex;align-items:center;gap:10px}
+.v2 .evt .evicon{width:40px;height:40px;border-radius:11px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+/* personajes en celular: el dibujo arriba y el texto abajo, sin encimarse */
+@media(max-width:700px){
+  .ctiles:not(.two) .ctile{min-height:290px}
+  .ctiles:not(.two) .cbig{height:46%;padding-top:8px}
+  .ctiles:not(.two) .cbig>*{transform:scale(.62)}
+  .ctiles:not(.two) .cbig img.char-img{max-height:120px}
+}
+@media(max-width:700px){
+  .ctiles:not(.two) .ctile{min-height:0;justify-content:flex-start}
+  .ctiles:not(.two) .cbig{position:relative;inset:auto;height:150px;padding:0;margin-bottom:10px}
+  .ctiles:not(.two) .cbig>*{transform:scale(.6);transform-origin:50% 50%}
+  .ctiles:not(.two) .cbig img.char-img{transform:none;max-height:130px}
+}
+@media(max-width:700px){.ctiles:not(.two) .cbig>[data-zarx]{transform:scale(.5)}}
+/* eventos: el juego como etiqueta propia arriba (ícono + nombre oficial), luego el estado */
+.v2 .evt header{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:16px}
+.v2 .evt .evgame{order:-1;gap:12px;padding:8px 18px 8px 8px;border-radius:20px;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.v2 .evt .evicon{width:48px;height:48px;border-radius:13px;box-shadow:none}
+.v2 .evt .evapp.t-pgh{font-size:1.35rem}
+.v2 .evt .evapp.t-lumy{font-size:1.45rem}
+@media(max-width:700px){.v2 .evt .evicon{width:42px;height:42px}.v2 .evt .evapp.t-pgh{font-size:1.2rem}.v2 .evt .evapp.t-lumy{font-size:1.3rem}}
